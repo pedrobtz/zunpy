@@ -29,7 +29,7 @@ zunpy_info()
 #> [1] "0.1.0"
 #> 
 #> $zufast
-#> [1] "0.1.0"
+#> [1] "0.1.1"
 #> 
 #> $host_big_endian
 #> [1] FALSE
