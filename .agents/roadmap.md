@@ -376,22 +376,22 @@ Reusable workflows from `pedrobtz/r-actions`; the scaffold's three exist at `@v1
 
 ---
 
-## Stage 9 — Release 0.1.0 · S
+## Stage 9 — v0.1.0 readiness · S
 
-**Status:** ready to submit, 2026-11-14. Prepared 2026-10-08 (#24: `Version: 0.1.0`, the `NEWS.md` heading, the README's `install.packages()` line). zufast 0.1.0, zukomp 0.1.0 and zubin 0.1.0 are on CRAN (*verified 2026-11-14 against crandb*). The release review #25 (one P0, six P1) is fixed in the pull request that removes `Remotes:` and raises `LinkingTo: zubin (>= 0.1.0)`; `R CMD check --as-cran` of the built tarball against the CRAN tarballs is clean but for the new-submission NOTE (R10.3). The nightly fuzz history meets the Stage 8 criterion: both targets ran their full hour clean on every scheduled night from 2026-11-03 to 2026-11-13, once the timeout fix (#31) stopped the cancellations. Left: submit, then the exit below.
+**Status:** ready to submit, 2026-11-14. Prepared 2026-10-08 (#24: `Version: 0.1.0`, the `NEWS.md` heading, the README's `install.packages()` line). zufast 0.1.0, zukomp 0.1.0 and zubin 0.1.0 are on CRAN (*verified 2026-11-14 against crandb*). The release review #25 (one P0, six P1) is fixed in the pull request that removes `Remotes:` and raises `LinkingTo: zubin (>= 0.1.0)`; `R CMD check --as-cran` of the built tarball against the CRAN tarballs is clean but for the new-submission NOTE (R10.3). The nightly fuzz history meets the Stage 8 criterion: both targets ran their full hour clean on every scheduled night from 2026-11-03 to 2026-11-13, once the timeout fix (#31) stopped the cancellations. Done: what is left is the submission, which is not a stage.
 
-**Goal:** zunpy on CRAN.
+**Goal:** zunpy ready to submit to CRAN.
 
 **Do**
 
 - Remove `Remotes:`; rebuild and check against the CRAN tarballs of zubin, zufast and zukomp (R10.3).
 - `Version: 0.1.0` and the matching `NEWS.md` heading.
 - The acceptance criteria of §20 verified in a table in this stage's **What actually happened**.
-- The `cran-extrachecks` and `review-cran-submission` skills run and every finding resolved; submit.
+- The `cran-extrachecks` and `review-cran-submission` skills run and every finding resolved.
 
 **Exit**
 
-- CRAN accepts; `v0.1.0` tagged; the GitHub release published; `0.1.0.9000` on `main`; the parent issue closed.
+- Every item above done on the default branch, which is then ready to submit. The submission (`pkg-submit`), the tag, the GitHub release and the `.9000` bump follow outside the roadmap (`cran-release.yml`, `cran-accepted`).
 
 ---
 
