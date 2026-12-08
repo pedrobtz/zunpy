@@ -1,4 +1,4 @@
-# zunpy 0.1.0
+# zunpy (development version)
 
 First release.
 
