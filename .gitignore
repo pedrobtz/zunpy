@@ -1,6 +1,5 @@
 docs
 inst/doc
-CRAN-SUBMISSION
 # build products, anywhere
 *.o
 *.so

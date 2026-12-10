@@ -308,6 +308,9 @@ pushes to `main` and under the `full-ci` label, rather than `profile: auto`.
 Stage pull requests carry `full-ci`.
 
 - `R-CMD-check.yaml`, `coverage.yaml`, `pkgdown.yaml`.
+- `cran-release.yaml` (`cran-release.yml`) and `cran-checks.yaml`
+  (`cran-checks.yml`, `cran-accepted.yml`), the write-token jobs pinned to a
+  commit (v1.56.0): tag each submission, then close it out on acceptance.
 - `native-checks.yaml`: sanitizers, valgrind, LTO, gctorture (240-minute budget,
   `ZUNPY_SKIP_HEAVY=true`) and a blocking rchk, weekly as well, plus its own
   `forced-big-endian` job: the whole suite built with `-DZNP_FORCE_BE_HOST`, so
