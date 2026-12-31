@@ -14,6 +14,6 @@ concurrency:
 
 jobs:
   coverage:
-    uses: pedrobtz/r-actions/.github/workflows/coverage.yml@45cfa07adfc8f1a981df10c8c7006e14fa931cf1 # v1.56.0
+    uses: pedrobtz/r-actions/.github/workflows/coverage.yml@456d5e73e5490bdb39add83efe4040491790e404 # v1.57.0
     permissions:
       contents: write
