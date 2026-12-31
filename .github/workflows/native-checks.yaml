@@ -4,8 +4,9 @@
 on:
   # No `push:`: a pull request already checks its merge with main,
   # and the schedule checks main (r-actions README, "Pushes to main").
+  # `labeled` so that adding `full-ci` starts the full set (ci.md, Lean PRs).
   pull_request:
-    types: [opened, synchronize, reopened, labeled]
+    types: [opened, synchronize, reopened, labeled, unlabeled]
   schedule:
     # Weekly, so a latent problem surfaces without waiting for a push.
     - cron: "56 12 * * 0"
@@ -21,22 +22,38 @@ concurrency:
 
 jobs:
   sanitizers:
+    if: >-
+      github.event_name != 'pull_request'
+      || (github.event.action != 'synchronize'
+        && contains(github.event.pull_request.labels.*.name, 'full-ci'))
     uses: pedrobtz/r-actions/.github/workflows/sanitizers.yml@v1
     with:
       asan: true
       profile: ${{ github.event_name == 'pull_request' && !contains(github.event.pull_request.labels.*.name, 'full-ci') && 'quick' || 'full' }}
 
   valgrind:
+    if: >-
+      github.event_name != 'pull_request'
+      || (github.event.action != 'synchronize'
+        && contains(github.event.pull_request.labels.*.name, 'full-ci'))
     uses: pedrobtz/r-actions/.github/workflows/valgrind.yml@v1
     with:
       profile: ${{ github.event_name == 'pull_request' && !contains(github.event.pull_request.labels.*.name, 'full-ci') && 'quick' || 'full' }}
 
   lto:
+    if: >-
+      github.event_name != 'pull_request'
+      || (github.event.action != 'synchronize'
+        && contains(github.event.pull_request.labels.*.name, 'full-ci'))
     uses: pedrobtz/r-actions/.github/workflows/lto.yml@v1
 
   # ZUNPY_SKIP_HEAVY skips the large-input cases: they test values, not
   # PROTECT discipline, and under gctorture they would take hours.
   gctorture:
+    if: >-
+      github.event_name != 'pull_request'
+      || (github.event.action != 'synchronize'
+        && contains(github.event.pull_request.labels.*.name, 'full-ci'))
     uses: pedrobtz/r-actions/.github/workflows/gctorture.yml@v1
     with:
       profile: ${{ github.event_name == 'pull_request' && 'quick' || 'full' }}
@@ -47,6 +64,10 @@ jobs:
   # Blocking from the first run: the C code is new, so any finding is ours.
   # zubin and zufast (LinkingTo) come from CRAN, as the rchk image installs.
   rchk:
+    if: >-
+      github.event_name != 'pull_request'
+      || (github.event.action != 'synchronize'
+        && contains(github.event.pull_request.labels.*.name, 'full-ci'))
     uses: pedrobtz/r-actions/.github/workflows/rchk.yml@v1
     with:
       fail-on-findings: true

@@ -13,7 +13,9 @@
 on:
   # No `push:`: a pull request already checks its merge with main,
   # and the schedule checks main (r-actions README, "Pushes to main").
+  # `labeled` so that adding `full-ci` starts the full set (ci.md, Lean PRs).
   pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
   schedule:
     - cron: "51 12 * * 2"  # weekly, Tuesdays
   workflow_dispatch:
@@ -68,6 +70,10 @@ jobs:
         run: CANARY_ONLY=1 tools/run-fuzz
 
   fuzz:
+    if: >-
+      github.event_name != 'pull_request'
+      || (github.event.action != 'synchronize'
+        && contains(github.event.pull_request.labels.*.name, 'full-ci'))
     uses: pedrobtz/r-actions/.github/workflows/fuzz.yml@v1
     with:
       harness: fuzz/fuzz_header.c
@@ -80,6 +86,10 @@ jobs:
       max-total-time: ${{ github.event_name == 'schedule' && 3600 || 300 }}
 
   fuzz-zip:
+    if: >-
+      github.event_name != 'pull_request'
+      || (github.event.action != 'synchronize'
+        && contains(github.event.pull_request.labels.*.name, 'full-ci'))
     uses: pedrobtz/r-actions/.github/workflows/fuzz.yml@v1
     with:
       harness: fuzz/fuzz_zip.c
